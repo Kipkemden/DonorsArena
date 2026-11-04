@@ -74,7 +74,11 @@ function AdminVerificationPage() {
         .select('*, profiles(full_name, email, account_type, organisation_name)')
         .order('created_at', { ascending: false });
       if (error) throw error;
-      return data as Row[];
+      // Filter out any submission from an admin account — admins are pre-trusted
+      // and never need to go through the identity verification queue.
+      const adminRoles = await supabase.from('user_roles').select('user_id').eq('role', 'admin');
+      const adminIds = new Set((adminRoles.data ?? []).map((r) => r.user_id));
+      return (data as Row[]).filter((r) => !adminIds.has(r.user_id));
     },
   });
 
@@ -98,10 +102,11 @@ function AdminVerificationPage() {
       return;
     }
     // Mirror the decision onto the organiser profile.
+    // Only update verification_status — activation_status is a separate step
+    // gated behind the KES 500 fee and must never be auto-set here.
     const profileStatus = status === 'approved' ? 'approved' : status;
-    const activation = status === 'approved' ? 'active' : 'inactive';
     if (row.profiles) {
-      await supabase.from('profiles').update({ verification_status: profileStatus, activation_status: activation }).eq('id', row.user_id);
+      await supabase.from('profiles').update({ verification_status: profileStatus }).eq('id', row.user_id);
     }
     const titles: Record<string, string> = {
       approved: 'You are verified!',

@@ -32,10 +32,12 @@ interface NavItem {
 export function DashboardShell({ title, action, children }: { title: string; action?: ReactNode; children: ReactNode }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const navigate = useNavigate();
-  const { profile, signOut } = useAuth();
+  const { profile, role, signOut } = useAuth();
+
+  const isAdmin = role === 'admin';
 
   const showActivationBadge =
-    profile?.activation_status !== 'active' && profile?.activation_status !== 'waived';
+    !isAdmin && profile?.activation_status !== 'active' && profile?.activation_status !== 'waived';
 
   const NAV: NavItem[] = [
     { label: 'Overview', to: '/dashboard', icon: LayoutDashboard, exact: true },
@@ -43,12 +45,15 @@ export function DashboardShell({ title, action, children }: { title: string; act
     { label: 'Donations', to: '/dashboard/donations', icon: HeartHandshake },
     { label: 'Withdrawals', to: '/dashboard/withdrawals', icon: Banknote },
     { label: 'Wallet', to: '/dashboard/wallet', icon: Wallet },
-    { label: 'Verification', to: '/dashboard/verification', icon: BadgeCheck },
+    // Admins are pre-trusted — they do not go through identity verification
+    ...(!isAdmin ? [
+      { label: 'Verification', to: '/dashboard/verification', icon: BadgeCheck } as NavItem,
+      { label: 'Activation', to: '/dashboard/activation', icon: Zap, badge: showActivationBadge } as NavItem,
+    ] : []),
     { label: 'Notifications', to: '/dashboard/notifications', icon: Bell },
     { label: 'Updates', to: '/dashboard/updates', icon: FileText },
     { label: 'Comments', to: '/dashboard/comments', icon: MessageSquare },
     { label: 'Settings', to: '/dashboard/settings', icon: Settings },
-    { label: 'Activation', to: '/dashboard/activation', icon: Zap, badge: showActivationBadge },
   ];
 
   return (
