@@ -6,7 +6,7 @@ import { DashboardShell } from '@/components/DashboardShell';
 import { useToast } from '@/components/Toast';
 import { useAuth } from '@/lib/auth';
 import { slugify, classnames } from '@/lib/utils';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, UploadCloud } from 'lucide-react';
 
 export const Route = createFileRoute('/_authenticated/dashboard/campaigns/new')({
   head: () => ({ meta: [{ title: 'New Campaign — Donors Arena' }, { name: 'description', content: 'Create a new fundraising campaign.' }] }),
@@ -33,12 +33,13 @@ function NewCampaignPage() {
     location: '',
     target_amount: '',
     duration_days: '30',
-    cover_image_url: '',
     video_url: '',
     reason: '',
     fund_breakdown: '',
   });
   const [categoryId, setCategoryId] = useState('');
+  const [coverFile, setCoverFile] = useState<File | null>(null);
+  const [coverPreview, setCoverPreview] = useState<string>('');
 
   const { data: categories } = useQuery({
     queryKey: ['campaign-categories'],
@@ -59,11 +60,28 @@ function NewCampaignPage() {
       show('Choose a category', 'error');
       return;
     }
-    if (!form.cover_image_url.trim()) {
-      show('Add a cover image link — a photo you own works best', 'error');
+    if (!coverFile) {
+      show('Upload a cover image for your campaign', 'error');
       return;
     }
     setBusy(true);
+
+    // Upload cover image to Supabase Storage
+    const ext = coverFile.name.split('.').pop() ?? 'jpg';
+    const storagePath = `${user!.id}/${Date.now()}.${ext}`;
+    const { data: uploadData, error: uploadError } = await supabase.storage
+      .from('campaign-images')
+      .upload(storagePath, coverFile, { upsert: true });
+    if (uploadError) {
+      show(`Image upload failed: ${uploadError.message}`, 'error');
+      setBusy(false);
+      return;
+    }
+    // Get the public URL
+    const { data: { publicUrl } } = supabase.storage
+      .from('campaign-images')
+      .getPublicUrl(uploadData.path);
+
     const duration = Number(form.duration_days);
     const { error } = await supabase.from('campaigns').insert({
       slug: slugify(form.title) + '-' + Math.random().toString(36).slice(2, 6),
@@ -78,7 +96,7 @@ function NewCampaignPage() {
       location: form.location.trim() || form.county,
       target_amount: Number(form.target_amount),
       currency: 'KES',
-      cover_image_url: form.cover_image_url.trim(),
+      cover_image_url: publicUrl,
       video_url: form.video_url.trim() || null,
       reason: form.reason.trim(),
       fund_breakdown: form.fund_breakdown.trim(),
@@ -183,11 +201,31 @@ function NewCampaignPage() {
               </select>
             </div>
           </div>
-          {field('cover_image_url', 'Cover image link', 'Paste a link to a photo you own (https://…)', 'url')}
-          {form.cover_image_url && (
-            <img src={form.cover_image_url} alt="Cover preview" className="h-44 w-full rounded-lg object-cover" />
-          )}
           {field('video_url', 'Video link (optional)', 'YouTube or Vimeo link', 'url', false)}
+          <div>
+            <label className="label">Cover image <span className="text-red-500">*</span></label>
+            <label className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed border-ivory-400 bg-ivory-50 p-6 transition hover:border-emerald-400 hover:bg-ivory-100">
+              <UploadCloud className="h-8 w-8 text-charcoal-300" />
+              <span className="text-sm text-charcoal-400">
+                {coverFile ? coverFile.name : 'Click to upload or drag an image here'}
+              </span>
+              <span className="text-xs text-charcoal-300">JPEG, PNG, WebP — max 5 MB</span>
+              <input
+                type="file"
+                accept="image/jpeg,image/png,image/webp,image/gif"
+                className="sr-only"
+                onChange={(e) => {
+                  const file = e.target.files?.[0] ?? null;
+                  setCoverFile(file);
+                  if (file) setCoverPreview(URL.createObjectURL(file));
+                  else setCoverPreview('');
+                }}
+              />
+            </label>
+            {coverPreview && (
+              <img src={coverPreview} alt="Cover preview" className="mt-3 h-44 w-full rounded-lg object-cover" />
+            )}
+          </div>
         </section>
 
         <section className="card space-y-4 p-6">
@@ -219,7 +257,7 @@ function NewCampaignPage() {
             Cancel
           </button>
           <button className="btn-primary" disabled={busy}>
-            {busy ? 'Submitting…' : 'Submit for review'}
+            {busy ? 'Uploading & submitting…' : 'Submit for review'}
           </button>
         </div>
       </form>
