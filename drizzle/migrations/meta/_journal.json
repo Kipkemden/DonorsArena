@@ -1,0 +1,48 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1793692749556,
+      "tag": "0000_donors_arena_schema",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1793693342005,
+      "tag": "0001_donors_arena_seed_reference",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1793693476626,
+      "tag": "0002_donors_arena_seed_campaigns",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1793693552105,
+      "tag": "0003_donors_arena_seed_demo_data",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1793693605629,
+      "tag": "0004_donors_arena_profile_fkeys",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1793693987480,
+      "tag": "0005_donors_arena_profile_signup_trigger",
+      "breakpoints": true
+    }
+  ]
+}

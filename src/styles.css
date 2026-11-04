@@ -1,0 +1,260 @@
+@import "tailwindcss" source(none);
+@source "../src";
+
+/*
+ * Donors Arena design system — ported from the Bolt project.
+ *
+ * Palette: midnight (navy), emerald (brand green), ivory (warm paper),
+ * gold (accent), charcoal (text). Serif display font: Fraunces. Body: Inter.
+ */
+
+@theme {
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-serif: "Fraunces", Georgia, serif;
+  --container-8xl: 88rem;
+
+  --color-midnight-50: oklch(0.9418 0.0092 258.3);
+  --color-midnight-100: oklch(0.8605 0.0193 255.5);
+  --color-midnight-200: oklch(0.7311 0.0356 259.4);
+  --color-midnight-300: oklch(0.5941 0.0536 261.8);
+  --color-midnight-400: oklch(0.4508 0.0744 262.6);
+  --color-midnight-500: oklch(0.3273 0.0857 261.1);
+  --color-midnight-600: oklch(0.2849 0.0716 260.5);
+  --color-midnight-700: oklch(0.2239 0.0358 255.9);
+  --color-midnight-800: oklch(0.1956 0.0299 249.6);
+  --color-midnight-900: oklch(0.1651 0.023 251.2);
+
+  --color-emerald-50: oklch(0.9573 0.0177 170.1);
+  --color-emerald-100: oklch(0.8935 0.0409 164.7);
+  --color-emerald-200: oklch(0.7934 0.0729 164.9);
+  --color-emerald-300: oklch(0.6954 0.1024 163.3);
+  --color-emerald-400: oklch(0.6039 0.1202 160.7);
+  --color-emerald-500: oklch(0.5292 0.1098 164.7);
+  --color-emerald-600: oklch(0.4686 0.0963 165.3);
+  --color-emerald-700: oklch(0.406 0.0821 166.1);
+  --color-emerald-800: oklch(0.3403 0.0691 165.1);
+  --color-emerald-900: oklch(0.272 0.0534 166.5);
+
+  --color-ivory-50: oklch(0.991 0.0041 91.4);
+  --color-ivory-100: oklch(0.973 0.0082 91.5);
+  --color-ivory-200: oklch(0.9457 0.0137 93);
+  --color-ivory-300: oklch(0.9182 0.0192 93.7);
+  --color-ivory-400: oklch(0.8757 0.0264 92.4);
+  --color-ivory-500: oklch(0.8295 0.035 92.3);
+
+  --color-gold-50: oklch(0.9656 0.0252 86.9);
+  --color-gold-100: oklch(0.9212 0.0511 84.5);
+  --color-gold-200: oklch(0.8486 0.1024 86.2);
+  --color-gold-300: oklch(0.7563 0.1224 82.5);
+  --color-gold-400: oklch(0.6876 0.1175 80.6);
+  --color-gold-500: oklch(0.6158 0.1066 77.8);
+  --color-gold-600: oklch(0.5349 0.0909 78);
+  --color-gold-700: oklch(0.4487 0.0741 76.8);
+  --color-gold-800: oklch(0.3582 0.0562 74.5);
+  --color-gold-900: oklch(0.2641 0.0365 72.1);
+
+  --color-charcoal-50: oklch(0.9243 0.0046 258.3);
+  --color-charcoal-100: oklch(0.847 0.0094 258.3);
+  --color-charcoal-200: oklch(0.7065 0.0166 257.2);
+  --color-charcoal-300: oklch(0.5552 0.0203 253.4);
+  --color-charcoal-400: oklch(0.3937 0.0242 253.1);
+  --color-charcoal-500: oklch(0.2857 0.0177 251.9);
+  --color-charcoal-600: oklch(0.25 0.0152 256.8);
+  --color-charcoal-700: oklch(0.2163 0.0133 258.4);
+  --color-charcoal-800: oklch(0.1813 0.0114 260.6);
+  --color-charcoal-900: oklch(0.1438 0.0075 256.9);
+
+  --animate-fade-in: fadeIn 0.5s ease-out;
+  --animate-fade-up: fadeUp 0.6s ease-out;
+  --animate-slide-in: slideIn 0.3s ease-out;
+  --animate-scale-in: scaleIn 0.2s ease-out;
+
+  @keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+  @keyframes fadeUp {
+    0% { opacity: 0; transform: translateY(16px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes slideIn {
+    0% { opacity: 0; transform: translateX(-12px); }
+    100% { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes scaleIn {
+    0% { opacity: 0; transform: scale(0.96); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(0.973 0.0082 91.5);
+  --foreground: oklch(0.2857 0.0177 251.9);
+  --card: oklch(1 0 89.9);
+  --card-foreground: oklch(0.2857 0.0177 251.9);
+  --popover: oklch(1 0 89.9);
+  --popover-foreground: oklch(0.2857 0.0177 251.9);
+  --primary: oklch(0.5292 0.1098 164.7);
+  --primary-foreground: oklch(1 0 89.9);
+  --secondary: oklch(0.9457 0.0137 93);
+  --secondary-foreground: oklch(0.2239 0.0358 255.9);
+  --muted: oklch(0.9457 0.0137 93);
+  --muted-foreground: oklch(0.5552 0.0203 253.4);
+  --accent: oklch(0.9457 0.0137 93);
+  --accent-foreground: oklch(0.2857 0.0177 251.9);
+  --destructive: oklch(0.5771 0.2152 27.3);
+  --destructive-foreground: oklch(1 0 89.9);
+  --border: oklch(0.9182 0.0192 93.7);
+  --input: oklch(0.7065 0.0166 257.2);
+  --ring: oklch(0.6954 0.1024 163.3);
+  --chart-1: oklch(0.5292 0.1098 164.7);
+  --chart-2: oklch(0.7563 0.1224 82.5);
+  --chart-3: oklch(0.2239 0.0358 255.9);
+  --chart-4: oklch(0.6954 0.1024 163.3);
+  --chart-5: oklch(0.6876 0.1175 80.6);
+  --sidebar: oklch(0.991 0.0041 91.4);
+  --sidebar-foreground: oklch(0.2857 0.0177 251.9);
+  --sidebar-primary: oklch(0.5292 0.1098 164.7);
+  --sidebar-primary-foreground: oklch(1 0 89.9);
+  --sidebar-accent: oklch(0.9457 0.0137 93);
+  --sidebar-accent-foreground: oklch(0.2857 0.0177 251.9);
+  --sidebar-border: oklch(0.9182 0.0192 93.7);
+  --sidebar-ring: oklch(0.6954 0.1024 163.3);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, p {
+    overflow-wrap: break-word;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+  }
+}
+
+/* Horizontal scroll strips (mobile category filters) must never show a scrollbar */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-500 px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-emerald-600 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-emerald-300 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-charcoal-200 bg-white px-6 py-3 text-sm font-semibold text-charcoal-500 transition-all hover:bg-ivory-100 focus:outline-none focus:ring-2 focus:ring-emerald-300;
+  }
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-gold-300 px-6 py-3 text-sm font-semibold text-midnight-700 transition-all hover:bg-gold-400 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-gold-200;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium text-charcoal-500 transition-colors hover:bg-ivory-200;
+  }
+  .input {
+    @apply w-full rounded-lg border border-charcoal-200 bg-white px-4 py-3 text-sm text-charcoal-500 transition-colors placeholder:text-charcoal-300 focus:border-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-100;
+  }
+  .safe-bottom {
+    padding-bottom: max(env(safe-area-inset-bottom), 0px);
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-charcoal-400;
+  }
+  .card {
+    @apply rounded-xl border border-ivory-300 bg-white shadow-sm;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold;
+  }
+  .container-app {
+    @apply mx-auto w-full max-w-8xl px-4 sm:px-6 lg:px-8;
+  }
+  .section-title {
+    @apply font-serif text-2xl font-semibold text-midnight-700 sm:text-3xl;
+  }
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-widest text-emerald-500;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-charcoal-200;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    @apply bg-charcoal-300;
+  }
+}
