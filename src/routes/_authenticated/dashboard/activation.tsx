@@ -203,11 +203,9 @@ function ActivationPage() {
             </div>
 
             <div className="mb-5 rounded-lg bg-emerald-50 border border-emerald-200 p-4 text-sm text-emerald-800">
-              <p className="font-semibold text-emerald-700 mb-1">💚 Your KES 500 goes to a good cause</p>
+              <p className="font-semibold text-emerald-700 mb-1">💚 Your KES 500 goes straight to your campaign</p>
               <p>
-                This one-time fee is <span className="font-semibold">not kept by Donors Arena</span> — it is added as a donation to the{' '}
-                <span className="font-semibold">Donors Arena Community Fund</span>, which supports other fundraisers on the platform.
-                We simply use it to keep the platform healthy and full of verified campaigns.
+                This fee is <span className="font-semibold">not kept by Donors Arena</span>. It is added as a donation directly to your own fundraising campaign — so it immediately counts towards your goal.
               </p>
             </div>
 

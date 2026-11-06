@@ -137,7 +137,7 @@ function HowItWorksPage() {
               </li>
             </ul>
             <p className="mt-4 rounded-lg bg-emerald-50 border border-emerald-200 p-3 text-xs leading-relaxed text-emerald-700">
-              💚 <span className="font-semibold">The activation fee is not revenue for us.</span> It is added as a donation to the Donors Arena Community Fund and goes directly to supporting other fundraisers on the platform.
+              💚 <span className="font-semibold">The activation fee is not revenue for us.</span> It is added as a donation directly to your own campaign — it counts towards your fundraising goal from day one.
             </p>
           </div>
           <div className="rounded-2xl bg-midnight-700 p-8 text-ivory-100">

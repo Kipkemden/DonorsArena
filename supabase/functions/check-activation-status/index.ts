@@ -74,11 +74,24 @@ Deno.serve(async (req) => {
         link: '/dashboard/activation',
       });
 
-      // Record activation fee as a donation to the platform's internal campaign
+      // Record activation fee as a donation to the organiser's own first campaign
+      // (the KES 500 is not kept by Donors Arena — it goes directly to the organiser)
+      const { data: ownCampaign } = await supabase
+        .from('campaigns')
+        .select('id, title')
+        .eq('organiser_id', user_id)
+        .in('status', ['approved', 'pending_review'])
+        .order('created_at', { ascending: true })
+        .limit(1)
+        .maybeSingle();
+
+      // If organiser has a campaign, credit it there; otherwise fall back to community fund
+      const targetCampaignId = ownCampaign?.id ?? '00000000-0000-0000-0000-000000000099';
+
       await supabase.from('donations').insert({
-        campaign_id: '00000000-0000-0000-0000-000000000099',
+        campaign_id: targetCampaignId,
         donor_id: user_id,
-        donor_name: 'Activation Payment',
+        donor_name: 'Activation Contribution',
         is_anonymous: false,
         amount: activation_amount,
         currency: 'KES',
