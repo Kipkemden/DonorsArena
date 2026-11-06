@@ -186,7 +186,8 @@ function VerificationPage() {
             </p>
           )}
           <p className="mt-3 text-xs text-charcoal-300">
-            Activation status: <span className="font-semibold capitalize">{profile?.activation_status ?? 'inactive'}</span> — a one-time KES 500 activation fee applies before payouts are released.
+            Activation status: <span className="font-semibold capitalize">{profile?.activation_status ?? 'inactive'}</span> — a one-time KES 500 activation fee applies before payouts are released.{' '}
+            <span className="text-emerald-600">This fee is donated to the Donors Arena Community Fund, not kept by us.</span>
           </p>
         </div>
 

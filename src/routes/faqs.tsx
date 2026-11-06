@@ -77,7 +77,7 @@ const FAQS: { section: string; items: { q: string; a: string }[] }[] = [
       },
       {
         q: 'What is the KES 500 activation fee?',
-        a: 'A one-time fee that activates your organiser account for payouts. It covers verification and payment setup costs and is paid once, no matter how many campaigns you run.',
+        a: 'A one-time fee of KES 500 that activates your organiser account. Here\'s the important part: we don\'t keep it. It is added as a donation to the Donors Arena Community Fund, which supports other fundraisers on the platform. Think of it as your first contribution to the community you\'re joining.',
       },
       {
         q: 'What is the withdrawal fee?',

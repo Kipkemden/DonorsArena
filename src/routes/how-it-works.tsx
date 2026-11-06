@@ -136,9 +136,8 @@ function HowItWorksPage() {
                 <span className="font-semibold text-charcoal-500">None — 100% of your gift is recorded</span>
               </li>
             </ul>
-            <p className="mt-4 text-xs leading-relaxed text-charcoal-300">
-              The withdrawal fee covers payment processing, verification, receipting and
-              payout review. Withdrawals require admin approval before payout.
+            <p className="mt-4 rounded-lg bg-emerald-50 border border-emerald-200 p-3 text-xs leading-relaxed text-emerald-700">
+              💚 <span className="font-semibold">The activation fee is not revenue for us.</span> It is added as a donation to the Donors Arena Community Fund and goes directly to supporting other fundraisers on the platform.
             </p>
           </div>
           <div className="rounded-2xl bg-midnight-700 p-8 text-ivory-100">
