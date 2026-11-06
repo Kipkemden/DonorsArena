@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Logo } from '@/components/Logo';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/components/Toast';
@@ -13,37 +13,44 @@ function SiteLayout({ children }: { children: React.ReactNode }) {
 }
 
 function Page() {
-  const { signIn, loading, role, user } = useAuth();
+  const { signIn } = useAuth();
   const { show } = useToast();
   const nav = useNavigate();
   const [busy, setBusy] = useState(false);
-  const [waitingForRole, setWaitingForRole] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-
-  // Once auth state settles after sign-in, redirect based on role
-  useEffect(() => {
-    if (!waitingForRole) return;
-    if (loading) return; // still loading profile/role
-    setWaitingForRole(false);
-    if (role === 'admin') {
-      nav({ to: '/admin' });
-    } else {
-      nav({ to: '/dashboard' });
-    }
-  }, [waitingForRole, loading, role, nav]);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setBusy(true);
     const result = await signIn(email, password);
-    setBusy(false);
     if (result.error) {
       show(result.error, 'error');
+      setBusy(false);
       return;
     }
-    // Role loads asynchronously — wait for auth context to settle before redirecting
-    setWaitingForRole(true);
+    // Query the user's role directly from DB to decide redirect target
+    try {
+      const { data: userData } = await supabase.auth.getUser();
+      const uid = userData.user?.id;
+      if (uid) {
+        const { data: roleData } = await supabase
+          .from('user_roles')
+          .select('role')
+          .eq('user_id', uid)
+          .maybeSingle();
+        const userRole = roleData?.role ?? 'donor';
+        if (userRole === 'admin') {
+          nav({ to: '/admin' });
+        } else {
+          nav({ to: '/dashboard' });
+        }
+      }
+    } catch {
+      // Fallback — if role lookup fails, send to dashboard
+      nav({ to: '/dashboard' });
+    }
+    setBusy(false);
   }
 
   return (
@@ -69,8 +76,8 @@ function Page() {
             <p className="text-right text-xs">
               <Link to="/forgot-password" className="text-emerald-600">Forgot password?</Link>
             </p>
-            <button className="btn-primary w-full" disabled={busy || waitingForRole}>
-              {waitingForRole ? 'Redirecting…' : busy ? 'Signing in…' : 'Sign in'}
+            <button className="btn-primary w-full" disabled={busy}>
+              {busy ? 'Signing in…' : 'Sign in'}
             </button>
           </form>
           <p className="mt-6 text-center text-sm">
