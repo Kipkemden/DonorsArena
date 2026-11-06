@@ -35,6 +35,7 @@ export function Navbar() {
   }, [mobileOpen]);
 
   return (
+    <>
     <header className="sticky top-0 z-40 border-b border-ivory-300 bg-ivory-100/95 backdrop-blur-md">
       <nav className="container-app flex h-16 items-center justify-between">
         <Link to="/" className="min-w-0 shrink-0">
@@ -138,11 +139,12 @@ export function Navbar() {
           {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </button>
       </nav>
+    </header>
 
-      {/* Mobile drawer: full-height panel under the header, big touch targets */}
+      {/* Mobile drawer — rendered OUTSIDE the header so backdrop-blur doesn't trap it */}
       {mobileOpen && (
-        <div className="fixed inset-0 z-30 lg:hidden" role="dialog" aria-label="Menu">
-          <div className="absolute inset-0 bg-midnight-900/40" onClick={() => setMobileOpen(false)} />
+        <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-label="Menu">
+          <div className="absolute inset-0 bg-midnight-700/50" onClick={() => setMobileOpen(false)} />
           <div className="absolute inset-x-0 bottom-0 top-16 flex flex-col bg-ivory-100 shadow-2xl">
             <nav className="flex-1 overflow-y-auto overscroll-contain px-4 pb-4 pt-2">
               {navLinks.map((link) => (
@@ -214,6 +216,6 @@ export function Navbar() {
           </div>
         </div>
       )}
-    </header>
+    </>
   );
 }
