@@ -657,11 +657,13 @@ function DonateCard({ campaign }: { campaign: PublicCampaign }) {
     }
     setBusy(true);
     const reference = generateReference('DA');
+    const donationId = crypto.randomUUID();
 
     // 1. Insert donation row with status='pending'
-    const { data: donation, error } = await supabase
+    const { error } = await supabase
       .from('donations')
       .insert({
+        id: donationId,
         campaign_id: campaign.id,
         donor_id: user?.id ?? null,
         donor_name: anonymous ? 'Anonymous' : name.trim(),
@@ -673,11 +675,9 @@ function DonateCard({ campaign }: { campaign: PublicCampaign }) {
         payment_method: method,
         payment_reference: reference,
         status: 'pending',
-      })
-      .select('id')
-      .single();
+      });
 
-    if (error || !donation) {
+    if (error) {
       setBusy(false);
       show(error?.message ?? 'Donation failed', 'error');
       return;
@@ -692,13 +692,13 @@ function DonateCard({ campaign }: { campaign: PublicCampaign }) {
         amount: finalAmount,
         donor_email: email || undefined,
         is_anonymous: anonymous,
-        donation_id: donation.id,
+        donation_id: donationId,
       },
     });
 
     if (fnError || paywaveData?.ResponseCode !== '0') {
       // Mark the donation as failed
-      await supabase.from('donations').update({ status: 'failed' }).eq('id', donation.id);
+      await supabase.from('donations').update({ status: 'failed' }).eq('id', donationId);
       setBusy(false);
       show(paywaveData?.errorMessage ?? fnError?.message ?? 'Payment initiation failed. Please try again.', 'error');
       return;
@@ -708,7 +708,7 @@ function DonateCard({ campaign }: { campaign: PublicCampaign }) {
     setBusy(false);
     setWaitingPayment({
       transaction_request_id: paywaveData.transaction_request_id,
-      donation_id: donation.id,
+      donation_id: donationId,
     });
   }
 
