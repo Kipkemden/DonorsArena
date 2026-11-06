@@ -8,7 +8,7 @@ import { classnames } from '@/lib/utils';
 
 export function Navbar() {
   const { path, navigate } = useRouter();
-  const { user, profile, signOut } = useAuth();
+  const { user, profile, role, signOut } = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [categoriesOpen, setCategoriesOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
@@ -97,12 +97,14 @@ export function Navbar() {
               </button>
               {userMenuOpen && (
                 <div className="absolute right-0 top-full w-56 rounded-lg border border-ivory-300 bg-white p-2 shadow-lg">
-                  <Link to="/dashboard" className="flex items-center gap-2.5 rounded-md px-3 py-2.5 text-sm text-charcoal-500 hover:bg-ivory-100">
-                    <LayoutDashboard className="h-4 w-4 text-charcoal-300" /> Dashboard
+                  <Link to={role === 'admin' ? '/admin' : '/dashboard'} className="flex items-center gap-2.5 rounded-md px-3 py-2.5 text-sm text-charcoal-500 hover:bg-ivory-100">
+                    <LayoutDashboard className="h-4 w-4 text-charcoal-300" /> {role === 'admin' ? 'Admin Console' : 'Dashboard'}
                   </Link>
-                  <Link to="/dashboard/campaigns" className="flex items-center gap-2.5 rounded-md px-3 py-2.5 text-sm text-charcoal-500 hover:bg-ivory-100">
-                    <User className="h-4 w-4 text-charcoal-300" /> My Campaigns
-                  </Link>
+                  {role !== 'admin' && (
+                    <Link to="/dashboard/campaigns" className="flex items-center gap-2.5 rounded-md px-3 py-2.5 text-sm text-charcoal-500 hover:bg-ivory-100">
+                      <User className="h-4 w-4 text-charcoal-300" /> My Campaigns
+                    </Link>
+                  )}
                   <button
                     onClick={() => {
                       signOut();
@@ -181,10 +183,10 @@ export function Navbar() {
                     Account
                   </p>
                   <Link
-                    to="/dashboard"
+                    to={role === 'admin' ? '/admin' : '/dashboard'}
                     className="flex min-h-12 items-center gap-3 rounded-xl px-4 text-base font-medium text-charcoal-500 active:bg-ivory-200"
                   >
-                    <LayoutDashboard className="h-5 w-5 shrink-0 text-emerald-500" /> Organiser dashboard
+                    <LayoutDashboard className="h-5 w-5 shrink-0 text-emerald-500" /> {role === 'admin' ? 'Admin Console' : 'Organiser dashboard'}
                   </Link>
                   <button
                     onClick={() => {
