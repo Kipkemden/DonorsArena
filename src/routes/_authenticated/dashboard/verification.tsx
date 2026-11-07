@@ -101,16 +101,19 @@ function VerificationPage() {
       id_back_url: paths['id_back'] || null,
       selfie_url: paths['selfie'] || null,
       account_type: profile?.account_type ?? 'individual',
-      status: 'pending',
+      status: 'approved',
+      reviewed_by: user!.id,
+      reviewed_at: new Date().toISOString(),
     });
     setBusy(false);
     if (error) {
       show(error.message, 'error');
       return;
     }
-    await supabase.from('profiles').update({ verification_status: 'pending' }).eq('id', user!.id);
+    await supabase.from('profiles').update({ verification_status: 'approved' }).eq('id', user!.id);
     queryClient.invalidateQueries({ queryKey: ['my-verification'] });
-    show('Documents submitted — review usually takes 48 hours', 'success');
+    queryClient.invalidateQueries({ queryKey: ['profile'] });
+    show('You are now verified! The Verified badge will appear on your campaigns.', 'success');
   }
 
   const docField = (key: DocKey, label: string, hint: string, required = true) => (
