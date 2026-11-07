@@ -41,11 +41,13 @@ Deno.serve(async (req) => {
     const activation_fee = settings.activation_fee;
 
     // Create pending activation_payment row
+    const paymentRef = 'ACT-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
     const { data: activation_payment, error: insertError } = await supabase
       .from('activation_payments')
       .insert({
         user_id,
         amount: activation_fee,
+        payment_reference: paymentRef,
         status: 'pending',
         phone_number,
       })

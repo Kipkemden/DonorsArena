@@ -14,7 +14,7 @@ export const Route = createFileRoute('/_authenticated/dashboard/verification')({
   component: VerificationPage,
 });
 
-const DOC_KEYS = ['id_front', 'id_back', 'selfie', 'proof_of_residence', 'supporting_docs'] as const;
+const DOC_KEYS = ['id_front', 'id_back', 'selfie'] as const;
 type DocKey = (typeof DOC_KEYS)[number];
 
 function VerificationPage() {
@@ -45,23 +45,18 @@ function VerificationPage() {
   const [textFields, setTextFields] = useState({
     id_number: '',
     organisation_name: '',
-    registration_number: '',
   });
 
   const [files, setFiles] = useState<Record<DocKey, File | null>>({
     id_front: null,
     id_back: null,
     selfie: null,
-    proof_of_residence: null,
-    supporting_docs: null,
   });
 
   const [uploadedPaths, setUploadedPaths] = useState<Record<DocKey, string>>({
     id_front: '',
     id_back: '',
     selfie: '',
-    proof_of_residence: '',
-    supporting_docs: '',
   });
 
   function setTextField(key: keyof typeof textFields, value: string) {
@@ -102,12 +97,9 @@ function VerificationPage() {
       user_id: user!.id,
       id_number: textFields.id_number || null,
       organisation_name: textFields.organisation_name || null,
-      registration_number: textFields.registration_number || null,
       id_front_url: paths['id_front'] || null,
       id_back_url: paths['id_back'] || null,
       selfie_url: paths['selfie'] || null,
-      proof_of_residence_url: paths['proof_of_residence'] || null,
-      supporting_docs_url: paths['supporting_docs'] || null,
       account_type: profile?.account_type ?? 'individual',
       status: 'pending',
     });
@@ -197,7 +189,7 @@ function VerificationPage() {
             <p className="mt-1 text-xs text-charcoal-300">Submitted {formatDateTime(latest.created_at)} · status <span className="capitalize">{latest.status}</span></p>
             <ul className="mt-3 space-y-1 text-sm text-charcoal-400">
               {latest.id_number && <li>ID number: {latest.id_number}</li>}
-              {([['ID front', latest.id_front_url], ['ID back', latest.id_back_url], ['Selfie', latest.selfie_url], ['Proof of residence', latest.proof_of_residence_url], ['Supporting docs', latest.supporting_docs_url]] as [string, string | null][]).map(([label, url]) =>
+              {([['ID front', latest.id_front_url], ['ID back', latest.id_back_url], ['Selfie', latest.selfie_url]] as [string, string | null][]).map(([label, url]) =>
                 url ? (
                   <li key={label}>
                     {label}: <a href={url} target="_blank" rel="noreferrer" className="text-emerald-600 hover:underline">view document</a>
@@ -221,18 +213,10 @@ function VerificationPage() {
             {docField('id_front', 'ID — front', 'Upload a photo or scan of the front of your ID (JPEG, PNG, or PDF).')}
             {docField('id_back', 'ID — back', 'Upload a photo or scan of the back of your ID.')}
             {docField('selfie', 'Selfie holding your ID', 'A clear photo of you holding the ID.')}
-            {docField('proof_of_residence', 'Proof of residence', 'Utility bill, rent slip or chief\'s letter.')}
-            {docField('supporting_docs', 'Supporting documents', 'Hospital bills, fee structures, quotations — whatever backs your story.', false)}
             {profile?.account_type !== 'individual' && (
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div>
-                  <label className="label">Organisation name</label>
-                  <input className="input" value={textFields.organisation_name} onChange={(e) => setTextField('organisation_name', e.target.value)} />
-                </div>
-                <div>
-                  <label className="label">Registration number</label>
-                  <input className="input" value={textFields.registration_number} onChange={(e) => setTextField('registration_number', e.target.value)} />
-                </div>
+              <div>
+                <label className="label">Organisation name</label>
+                <input className="input" value={textFields.organisation_name} onChange={(e) => setTextField('organisation_name', e.target.value)} />
               </div>
             )}
             <button className="btn-primary" disabled={busy}>
