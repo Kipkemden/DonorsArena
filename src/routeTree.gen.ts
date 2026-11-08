@@ -52,6 +52,7 @@ import { Route as AuthenticatedDashboardUpdatesRouteImport } from './routes/_aut
 import { Route as AuthenticatedDashboardVerificationRouteImport } from './routes/_authenticated/dashboard/verification'
 import { Route as AuthenticatedDashboardWalletRouteImport } from './routes/_authenticated/dashboard/wallet'
 import { Route as AuthenticatedDashboardWithdrawalsRouteImport } from './routes/_authenticated/dashboard/withdrawals'
+import { Route as AuthenticatedDashboardCampaignsIndexRouteImport } from './routes/_authenticated/dashboard/campaigns/index'
 import { Route as AuthenticatedDashboardCampaignsNewRouteImport } from './routes/_authenticated/dashboard/campaigns/new'
 
 const IndexRoute = IndexRouteImport.update({
@@ -287,6 +288,12 @@ const AuthenticatedDashboardWithdrawalsRoute =
     path: '/withdrawals',
     getParentRoute: () => AuthenticatedDashboardRoute,
   } as any)
+const AuthenticatedDashboardCampaignsIndexRoute =
+  AuthenticatedDashboardCampaignsIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AuthenticatedDashboardCampaignsRoute,
+  } as any)
 const AuthenticatedDashboardCampaignsNewRoute =
   AuthenticatedDashboardCampaignsNewRouteImport.update({
     id: '/new',
@@ -338,6 +345,7 @@ export interface FileRoutesByFullPath {
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/dashboard/': typeof AuthenticatedDashboardIndexRoute
   '/dashboard/campaigns/new': typeof AuthenticatedDashboardCampaignsNewRoute
+  '/dashboard/campaigns/': typeof AuthenticatedDashboardCampaignsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -369,7 +377,6 @@ export interface FileRoutesByTo {
   '/admin/verification': typeof AuthenticatedAdminVerificationRoute
   '/admin/withdrawals': typeof AuthenticatedAdminWithdrawalsRoute
   '/dashboard/activation': typeof AuthenticatedDashboardActivationRoute
-  '/dashboard/campaigns': typeof AuthenticatedDashboardCampaignsRouteWithChildren
   '/dashboard/comments': typeof AuthenticatedDashboardCommentsRoute
   '/dashboard/donations': typeof AuthenticatedDashboardDonationsRoute
   '/dashboard/notifications': typeof AuthenticatedDashboardNotificationsRoute
@@ -381,6 +388,7 @@ export interface FileRoutesByTo {
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/dashboard': typeof AuthenticatedDashboardIndexRoute
   '/dashboard/campaigns/new': typeof AuthenticatedDashboardCampaignsNewRoute
+  '/dashboard/campaigns': typeof AuthenticatedDashboardCampaignsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -428,6 +436,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_authenticated/dashboard/': typeof AuthenticatedDashboardIndexRoute
   '/_authenticated/dashboard/campaigns/new': typeof AuthenticatedDashboardCampaignsNewRoute
+  '/_authenticated/dashboard/campaigns/': typeof AuthenticatedDashboardCampaignsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -475,6 +484,7 @@ export interface FileRouteTypes {
     | '/admin/'
     | '/dashboard/'
     | '/dashboard/campaigns/new'
+    | '/dashboard/campaigns/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -506,7 +516,6 @@ export interface FileRouteTypes {
     | '/admin/verification'
     | '/admin/withdrawals'
     | '/dashboard/activation'
-    | '/dashboard/campaigns'
     | '/dashboard/comments'
     | '/dashboard/donations'
     | '/dashboard/notifications'
@@ -518,6 +527,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/dashboard'
     | '/dashboard/campaigns/new'
+    | '/dashboard/campaigns'
   id:
     | '__root__'
     | '/'
@@ -564,6 +574,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/'
     | '/_authenticated/dashboard/'
     | '/_authenticated/dashboard/campaigns/new'
+    | '/_authenticated/dashboard/campaigns/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -892,6 +903,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardWithdrawalsRouteImport
       parentRoute: typeof AuthenticatedDashboardRoute
     }
+    '/_authenticated/dashboard/campaigns/': {
+      id: '/_authenticated/dashboard/campaigns/'
+      path: '/'
+      fullPath: '/dashboard/campaigns/'
+      preLoaderRoute: typeof AuthenticatedDashboardCampaignsIndexRouteImport
+      parentRoute: typeof AuthenticatedDashboardCampaignsRoute
+    }
     '/_authenticated/dashboard/campaigns/new': {
       id: '/_authenticated/dashboard/campaigns/new'
       path: '/new'
@@ -935,12 +953,15 @@ const AuthenticatedAdminRouteWithChildren =
 
 interface AuthenticatedDashboardCampaignsRouteChildren {
   AuthenticatedDashboardCampaignsNewRoute: typeof AuthenticatedDashboardCampaignsNewRoute
+  AuthenticatedDashboardCampaignsIndexRoute: typeof AuthenticatedDashboardCampaignsIndexRoute
 }
 
 const AuthenticatedDashboardCampaignsRouteChildren: AuthenticatedDashboardCampaignsRouteChildren =
   {
     AuthenticatedDashboardCampaignsNewRoute:
       AuthenticatedDashboardCampaignsNewRoute,
+    AuthenticatedDashboardCampaignsIndexRoute:
+      AuthenticatedDashboardCampaignsIndexRoute,
   }
 
 const AuthenticatedDashboardCampaignsRouteWithChildren =

@@ -44,7 +44,7 @@ export function DashboardShell({ title, action, children }: { title: string; act
 
   const NAV: NavItem[] = [
     { label: 'Overview', to: '/dashboard', icon: LayoutDashboard, exact: true },
-    { label: 'My Campaigns', to: '/dashboard/campaigns', icon: Megaphone },
+    { label: 'My Campaigns', to: '/dashboard/campaigns/', icon: Megaphone },
     { label: 'Donations', to: '/dashboard/donations', icon: HeartHandshake },
     { label: 'Withdrawals', to: '/dashboard/withdrawals', icon: Banknote },
     { label: 'Wallet', to: '/dashboard/wallet', icon: Wallet },
