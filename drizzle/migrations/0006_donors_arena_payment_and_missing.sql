@@ -28,3 +28,6 @@ SELECT
 WHERE NOT EXISTS (
   SELECT 1 FROM public.campaigns WHERE id = '00000000-0000-0000-0000-000000000099'::uuid
 );
+
+-- Delete policy for campaigns (was missing — blocked organisers from deleting their own campaigns)
+CREATE POLICY IF NOT EXISTS delete_own_campaigns ON public.campaigns FOR DELETE TO authenticated USING (organiser_id = auth.uid());
