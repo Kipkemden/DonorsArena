@@ -101,7 +101,8 @@ function NewCampaignPage() {
       reason: form.reason.trim(),
       fund_breakdown: form.fund_breakdown.trim(),
       duration_days: duration,
-      status: 'pending_review',
+      status: 'approved',
+      approved_at: new Date().toISOString(),
       ends_at: new Date(Date.now() + duration * 86400000).toISOString(),
     });
     setBusy(false);
@@ -110,7 +111,7 @@ function NewCampaignPage() {
       return;
     }
     queryClient.invalidateQueries({ queryKey: ['my-campaigns'] });
-    show('Campaign submitted for review — we aim to respond within 48 hours', 'success');
+    show('Campaign is live! Share the link to start receiving donations.', 'success');
     navigate({ to: '/dashboard/campaigns' });
   }
 
